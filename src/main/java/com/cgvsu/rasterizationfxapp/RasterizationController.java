@@ -18,8 +18,15 @@ public class RasterizationController {
         anchorPane.prefWidthProperty().addListener((ov, oldValue, newValue) -> canvas.setWidth(newValue.doubleValue()));
         anchorPane.prefHeightProperty().addListener((ov, oldValue, newValue) -> canvas.setHeight(newValue.doubleValue()));
 
-        Rasterization.drawRectangle(canvas.getGraphicsContext2D(), 200, 300, 200, 100, Color.CHOCOLATE);
-        Rasterization.drawRectangle(canvas.getGraphicsContext2D(), 250, 250, 50, 200, Color.AQUA);
+        Rasterization.fillSector(canvas.getGraphicsContext2D().getPixelWriter(), 10,10, 150,
+                45, 200, Color.BLACK, Color.WHITE);
+
+//        Rasterization.fillSector(canvas.getGraphicsContext2D(), 10,10, 150,
+//                180, 180, Color.YELLOW, Color.BLUE);
+
+
+//        Rasterization.drawRectangle(canvas.getGraphicsContext2D(), 200, 300, 200, 100, Color.CHOCOLATE);
+//        Rasterization.drawRectangle(canvas.getGraphicsContext2D(), 250, 250, 50, 200, Color.AQUA);
     }
 
 }
