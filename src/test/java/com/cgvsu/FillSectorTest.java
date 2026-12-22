@@ -41,6 +41,20 @@ class FillSectorTest {
     }
 
     @Test
+    void testSectorDrawsZeroAngle() {
+        Rasterization.fillSector(pw, 100, 100, 50, 20, 0, Color.RED, Color.BLUE);
+
+        verify(pw, atLeastOnce())
+                .setColor(xCaptor.capture(), yCaptor.capture(), colorCaptor.capture());
+
+        List<Integer> xValues = xCaptor.getAllValues();
+        List<Integer> yValues = yCaptor.getAllValues();
+
+        assertTrue(xValues.isEmpty(),
+                "Сектор должен быть пустым, а содержит: " + xValues.size());
+    }
+
+    @Test
     void testZeroAngleDrawsNothing() {
         // Act
         Rasterization.fillSector(pw, 100, 100, 50, 45, 0, Color.RED, Color.BLUE);
